@@ -1,0 +1,329 @@
+
+/* =========================================
+   LOGIN PAGE
+   Builds on evento.css (variables, .btn)
+   Two columns: form left, event image right
+========================================= */
+
+.lg {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 20px;
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 12px 16px 70px;
+    min-height: calc(100vh - 150px);
+}
+
+/* =========================================
+   LOGIN FORM
+========================================= */
+
+.lg-form {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    max-width: 460px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 30px 12px;
+}
+
+/* Form Heading */
+
+.lg-label {
+    font: 600 12px var(--sans);
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    color: #C9A66B;
+    margin: 0 0 14px;
+}
+
+.lg-form h1 {
+    font: 500 clamp(34px, 4.5vw, 52px)/1.05 var(--serif);
+    letter-spacing: -1px;
+    margin: 0 0 12px;
+}
+
+.lg-lead {
+    color: var(--mute);
+    margin: 0 0 26px;
+}
+
+/* =========================================
+   FORM INPUTS
+========================================= */
+
+.lg-form label {
+    display: block;
+    font-size: 13px;
+    font-weight: 500;
+    margin: 0 0 6px;
+}
+
+.lg-form input[type="email"],
+.lg-form input[type="password"],
+.lg-form input[type="text"] {
+    display: block;
+    width: 100%;
+    padding: 14px 16px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--w);
+    color: var(--ink);
+    font: inherit;
+    transition: border-color .2s, box-shadow .2s;
+}
+
+/* Input Focus */
+
+.lg-form input:focus {
+    outline: none;
+    border-color: #C9A66B;
+    box-shadow: 0 0 0 3px rgba(201, 166, 107, .28);
+}
+
+.lg-form .bad {
+    border-color: #9a3b24;
+}
+
+/* Error Message */
+
+.lg-err {
+    display: block;
+    min-height: 20px;
+    margin: 4px 0 8px;
+    font-size: 12px;
+    color: #9a3b24;
+}
+
+/* =========================================
+   PASSWORD VISIBILITY
+========================================= */
+
+.lg-pw {
+    position: relative;
+}
+
+.lg-pw input {
+    padding-right: 50px !important;
+}
+
+.lg-pw button {
+    position: absolute;
+    right: 6px;
+    top: 6px;
+    width: 40px;
+    height: 40px;
+    border: 0;
+    border-radius: 10px;
+    background: none;
+    color: var(--mute);
+    cursor: pointer;
+    transition: background .2s, color .2s;
+}
+
+.lg-pw button:hover {
+    background: var(--gray);
+    color: var(--ink);
+}
+
+/* =========================================
+   REMEMBER ME & FORGOT PASSWORD
+========================================= */
+
+.lg-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin: 2px 0 22px;
+    font-size: 14px;
+}
+
+.lg-row a {
+    color: #9a7a3c;
+    font-weight: 500;
+}
+
+.lg-row a:hover {
+    text-decoration: underline;
+}
+
+/* Remember Me Checkbox */
+
+.lg-form .lg-check {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin: 0;
+    font-weight: 400;
+    cursor: pointer;
+}
+
+.lg-check input {
+    width: 17px;
+    height: 17px;
+    accent-color: #1D1D1D;
+}
+
+/* =========================================
+   LOGIN BUTTON
+========================================= */
+
+.btn.wide {
+    display: block;
+    width: 100%;
+}
+
+.lg-form .btn[disabled] {
+    opacity: .65;
+    cursor: wait;
+}
+
+/* Loading Animation */
+
+.lg-form .btn.busy span::before {
+    content: "";
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    margin-right: 9px;
+    vertical-align: -2px;
+    border: 2px solid rgba(255, 255, 255, .4);
+    border-top-color: #fff;
+    border-radius: 50%;
+    animation: lgSpin .7s linear infinite;
+}
+
+@keyframes lgSpin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* =========================================
+   ALERT MESSAGES
+========================================= */
+
+.lg-alert {
+    margin: 0 0 18px;
+    padding: 12px 16px;
+    border-radius: 14px;
+    background: var(--gray);
+    font-size: 14px;
+    border-left: 3px solid #C9A66B;
+}
+
+.lg-alert.no {
+    border-left-color: #9a3b24;
+}
+
+/* =========================================
+   SIGN UP LINK
+========================================= */
+
+.lg-alt {
+    text-align: center;
+    margin: 22px 0 0;
+    color: var(--mute);
+    font-size: 14px;
+}
+
+.lg-alt a {
+    color: var(--ink);
+    font-weight: 600;
+    border-bottom: 1px solid #C9A66B;
+}
+
+/* =========================================
+   RIGHT SIDE - EVENT BACKGROUND
+========================================= */
+
+.lg-art {
+    position: relative;
+    border-radius: 36px;
+    overflow: hidden;
+    min-height: 520px;
+
+    background:
+        linear-gradient(
+            rgba(29, 29, 29, .18),
+            rgba(29, 29, 29, .5)
+        ),
+        url('logopics/login evento. png.png')
+        68% center / cover,
+        #2b2723;
+
+    display: flex;
+    align-items: flex-end;
+    padding: 28px;
+}
+
+/* Glass Effect Text Box */
+
+.lg-glass {
+    max-width: 340px;
+    padding: 22px 24px;
+    border-radius: 22px;
+    background: rgba(248, 248, 246, .16);
+    border: 1px solid rgba(255, 255, 255, .35);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    color: #fff;
+}
+
+.lg-glass span {
+    display: block;
+    width: 40px;
+    height: 2px;
+    background: #C9A66B;
+    margin-bottom: 14px;
+}
+
+.lg-glass p {
+    margin: 0;
+    font: 500 clamp(24px, 2.6vw, 32px)/1.12 var(--serif);
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+a:focus-visible,
+button:focus-visible,
+.lg-check input:focus-visible {
+    outline: 3px solid var(--acc);
+    outline-offset: 2px;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 900px) {
+    .lg {
+        grid-template-columns: 1fr;
+        min-height: 0;
+    }
+
+    .lg-art {
+        order: -1;
+        min-height: 170px;
+        border-radius: 28px;
+    }
+
+    .lg-glass {
+        display: none;
+    }
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    .lg-form .btn.busy span::before {
+        animation: none;
+    }
+}
