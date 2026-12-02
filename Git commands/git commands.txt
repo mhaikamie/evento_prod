@@ -1,0 +1,10 @@
+[ TO PUSH UPDATE ]
+
+- git add . 
+- git commit -m "Comment here whats the update about"
+- git push 
+
+
+[ TO CLONE THE EXISTING PROJECT IN ANOTHER DEVICE ]
+
+- git clone https://github.com/mhaikamie/evento_prod.git 
